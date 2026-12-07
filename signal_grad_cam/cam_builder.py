@@ -1552,7 +1552,7 @@ class CamBuilder:
                         np.divide(cams - minima, maxima - minima, where=(maxima - minima) != 0))
 
         cams = np.uint8(255 * cams)
-        bar_ranges = (minima, maxima)
+        bar_ranges = (np.squeeze(minima, axis=axis), np.squeeze(maxima, axis=axis))
         return cams, bar_ranges
 
     @staticmethod
@@ -1596,7 +1596,8 @@ class CamBuilder:
         """
 
         if bar_ranges is not None:
-            bar_range = [bar_ranges[0][batch_idx], bar_ranges[1][batch_idx]]
+            minimum = float(bar_ranges[0][batch_idx])
+            maximum = float(bar_ranges[1][batch_idx])
             if norm is None:
                 cbar = plt.colorbar()
             else:
@@ -1605,8 +1606,6 @@ class CamBuilder:
                 divider = make_axes_locatable(ax)
                 cax = divider.append_axes("right", size="4%", pad=0.05)
                 cbar = plt.colorbar(sm, cax=cax)
-                minimum = float(np.asarray(bar_range[0]).item())
-                maximum = float(np.asarray(bar_range[1]).item())
             min_str = str(minimum) if minimum == 0 else "{:.2e}".format(minimum)
             max_str = str(maximum) if maximum == 0 else "{:.2e}".format(maximum)
             cbar.ax.get_yaxis().set_ticks([cbar.vmin, cbar.vmax], labels=[min_str, max_str])
