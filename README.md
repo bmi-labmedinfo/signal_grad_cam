@@ -281,6 +281,8 @@ If you use the SignalGrad-CAM software for your projects, please cite it as:
 
 *   **Package Link**: [https://pypi.org/project/signal-grad-cam/](https://pypi.org/project/signal-grad-cam/)
 
+*   **MIE2026 Demonstration Notebooks**: [https://drive.google.com/drive/u/1/folders/17VKblpb7QO5HT1sBLgKRCrvh5CWlId62](https://drive.google.com/drive/u/1/folders/17VKblpb7QO5HT1sBLgKRCrvh5CWlId62)
+
 <p align="right"><a href="#top">Back To Top</a></p>
 
 <!-- LICENSE -->

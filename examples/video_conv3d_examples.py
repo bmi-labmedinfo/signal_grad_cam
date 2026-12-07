@@ -212,4 +212,4 @@ def tensorflow_model_testing():
 # Main
 pytorch_model_testing()
 print("\n===========================================================================================================\n")
-#tensorflow_model_testing()
+tensorflow_model_testing()
